@@ -52,7 +52,7 @@ The catalog is the source of truth for these categories; descriptions below come
 
 | Category | Skill | Description |
 | --- | --- | --- |
-| Agent Skills | `skill-forge` | Designs, authors, validates, and optimizes new Agent Skills. |
+| Agent Skills | `skill-forge` | Designs and authors Agent Skills, validates their structure and security, and tests triggering. |
 | Agent Skills | `using-agent-skills` | Discovers and invokes the right Grimoire skill for a task. |
 | Agent Skills | `memory-management` | Maintains lightweight project decisions and error-pattern memory. |
 | Agent Skills | `context-engineering` | Optimizes agent context setup so sessions start with the right information. |

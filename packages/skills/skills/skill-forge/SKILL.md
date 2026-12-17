@@ -18,18 +18,24 @@ requires: python3
 artifact-owner: project
 script-tests: '{"scripts/validate.py": "--self-test"}'
 metadata:
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # skill-forge
 
-> Meta-skill for creating new Agent Skills from scratch. Produces publishable, validated, trigger-tested skills that compose with the rest of the catalog.
+## Overview
+
+Meta-skill for creating new Agent Skills from scratch. Produces publishable, validated, trigger-tested skills that compose with the rest of the catalog.
 
 ```
 DISCOVER → DESIGN → AUTHOR → VALIDATE → OPTIMIZE → DELIVER
 ```
 
 Each phase has explicit exit criteria. Move sequentially. Do not skip to AUTHOR before completing DISCOVER and DESIGN — bad frontmatter is the most common reason skills misfire.
+
+## When to Use
+
+Use this workflow to package a repeated procedure, improve an existing skill's triggering, or test whether its instructions improve output.
 
 ## Critical rules (read before acting)
 
@@ -79,7 +85,11 @@ If vague, offer examples to react to. Concrete > abstract.
 
 List adjacent things this skill must NOT do. Add them to the `Do NOT use for…` clause of the description.
 
-**Exit:** 2-3 use cases, category, out-of-scope list.
+### 1.5 Is a skill the right shape?
+
+A skill costs context, attention and maintenance. If the job is one-off, a single preference, or fits in one line of `AGENTS.md`, say so and propose that smaller form instead. A skill earns its place when the procedure repeats and carries rules, validations or scripts. Keep it one coherent unit; an umbrella that owns several unrelated jobs should be split.
+
+**Exit:** 2-3 use cases, category, out-of-scope list, and a stated reason a skill is the right shape.
 
 ---
 
@@ -131,7 +141,11 @@ SKILL.md must tell the agent **when** to read each linked file. "Read `reference
 
 Format: `[What] + [Use when, with trigger phrases] + [Do NOT use for]`. ≤1024 chars total.
 
-**Exit:** Pattern, folder layout, L1/L2/L3 map, description draft.
+### 2.5 Who invokes it, and how the pointer reads
+
+Choose automatic or user-only invocation. Use `disable-model-invocation` where the target agent supports it. Automatic discovery keeps the description in context. User-only invocation relies on the user remembering the skill name. Then write the description as a pointer: leading trigger first, one trigger per distinct case, no synonyms. See [authoring-patterns](references/authoring-patterns.md) ("The description is a context pointer").
+
+**Exit:** Pattern, folder layout, L1/L2/L3 map, invocation choice, description draft.
 
 ---
 
@@ -146,10 +160,10 @@ Format: `[What] + [Use when, with trigger phrases] + [Do NOT use for]`. ≤1024 
 name: kebab-case-name           # Must match folder. 1-64 chars, [a-z0-9-], no leading/trailing/consecutive hyphens.
 description: >                   # Folded multiline OK; ≤1024 chars; no XML angle brackets.
   What it does. Use when [triggers]. Do NOT use for [exclusions].
-license: CC-BY-4.0
+license: CC-BY-4.0              # Optional in the format. Required in this catalog.
 metadata:
   version: 1.0.0
-  author: your-name-or-org
+  author: your-name-or-org       # Optional.
 ---
 ```
 
@@ -163,7 +177,8 @@ Forbidden:
 ### 3.2 Body writing principles
 
 - Imperative form ("Run X", "Check Y"). Specific > verbose.
-- Critical rules at the top, not buried in the middle.
+- Put critical rules first and give the reason each rule matters. Use [authoring-patterns](references/authoring-patterns.md) when rewriting instructions for an agent reader.
+- End each step with a condition the agent can check before continuing.
 - 2-3 concrete examples (input → actions → result).
 - Reference files with explicit load conditions.
 - For deterministic checks, prefer scripts over prose.
@@ -221,7 +236,15 @@ Only validate trusted scripts: the runner uses disposable copies and scratch wor
 
 Pass = exit code 0. Warnings are allowed. Errors are not. A PASS is not proof that prerequisites are available: check `environment_ready` and `prerequisites` in `--format json` or `--json-out FILE`; unknown or missing requirements must be resolved before relying on a runtime-dependent verdict.
 
-### 4.2 Spec re-check
+### 4.2 Security review
+
+Resolve every security error. Review the warning findings against the promised behavior and document the reason for each expected finding. Use the marker syntax in [security-review](references/security-review.md) for line-based acknowledgments. Read the manual review questions there and check that the description accounts for every tool permission, network destination and file write.
+
+### 4.3 Audit third-party skills before installation
+
+Run `python3 scripts/validate.py <skill-folder> --audit`. Audit ignores allow markers, treats warnings as errors and skips script probes. Read each finding and review the files against the skill's purpose. Record the reviewed content hash with `--pin` and compare future copies with `--audit --verify-pin <sha256>`.
+
+### 4.4 Spec re-check
 
 Confirm against the full format spec (see [references/spec.md](references/spec.md)):
 - `compatibility` field if the skill needs specific environment
@@ -234,7 +257,11 @@ Mentally run 5-10 short prompts. Should trigger; should NOT trigger (near-misses
 
 For the full eval-driven optimization, proceed to OPTIMIZE.
 
-**Exit:** Validator PASS + spec check + trigger sanity.
+### 4.5 Check quality
+
+Apply the [quality checklist](references/quality-checklist.md) after the validator passes. Save positive trigger prompts and near misses for OPTIMIZE.
+
+**Exit:** Validator passes, expected security warnings have reasons, manual review is recorded, and the skill passes the quality checklist.
 
 ---
 
@@ -266,14 +293,7 @@ Build `evals/evals.json` with 2-3 test cases. Run each twice (with-skill, withou
 
 ### 6.1 Local install
 
-Drop the skill into the right skills directory for the target agent:
-
-| Agent | Path |
-|---|---|
-| VS Code + Copilot | `.agents/skills/` |
-| Claude Code | `.claude/skills/` |
-| Cursor | `.cursor/skills/` |
-| OpenCode | `.opencode/skill/` |
+Install under `.agents/skills/` in the target project or `~/.agents/skills/` for user-wide use.
 
 Optionally add a slash command to the agent's command file (e.g. `/forge`) so the trigger works without typing a long phrase.
 
@@ -286,24 +306,17 @@ Optionally add a slash command to the agent's command file (e.g. `/forge`) so th
 
 ### 6.3 For distribution elsewhere
 
-Keep the skill self-contained. Make sure the skill folder is at a path the target agent scans. Include a top-level human-facing README alongside the skill folder (not inside it).
+Keep the skill self-contained. Place the skill under `.agents/skills/`. Include a top-level human-facing README alongside the skill folder (not inside it).
 
 **Exit:** Skill installed, registered, and a test prompt verifies triggering in the target agent.
 
 ---
 
-## Bundled resources
+## Common Rationalizations
 
-- **[references/spec.md](references/spec.md)** — the open SKILL.md format reference.
-- **[references/authoring-patterns.md](references/authoring-patterns.md)** — best practices: gotchas, templates, checklists, validation loops, plan-validate-execute, calibrating control.
-- **[references/description-optimization.md](references/description-optimization.md)** — trigger eval methodology with train/val split.
-- **[references/output-evaluation.md](references/output-evaluation.md)** — output-quality eval: with-skill vs without-skill, assertions, benchmark.
-- **[references/scripts-guide.md](references/scripts-guide.md)** — using scripts in skills: PEP 723, agentic script design, --help, exit codes.
-- **[scripts/validate.py](scripts/validate.py)** — stdlib-only validator; `--json-out` for agentic consumption.
-- **[assets/SKILL.template.md](assets/SKILL.template.md)** — blank template for new skills.
-- **[references/validation-baseline.json](references/validation-baseline.json)** — catalog findings accepted as the initial additive-check baseline; consult when the catalog check reports a regression.
+- “The validator passed, so the skill is safe.” Review every instruction and script against the description. The scanner catches patterns and the review checks intent.
 
-## Anti-patterns to avoid
+## Red Flags
 
 - ❌ Vague description: "Helps with documents."
 - ❌ Verbose body the agent will skim.
@@ -317,3 +330,24 @@ Keep the skill self-contained. Make sure the skill folder is at a path the targe
 - ❌ Claiming to be the only skill loaded (skills compose).
 - ❌ Re-explaining what the agent already knows (PDFs, HTTP, etc.).
 - ❌ Referencing internal projects, packages, or repos by name in the skill body.
+- Instructions fetched at run time from a mutable URL.
+- A security warning suppressed without a reason.
+- A workflow that fits on one line in `AGENTS.md`.
+
+## Verification
+
+Record the validation result, security review and trigger prompts before delivery.
+
+## See Also
+
+- **[references/spec.md](references/spec.md)** — the open SKILL.md format reference.
+- **[references/authoring-patterns.md](references/authoring-patterns.md)** — best practices: gotchas, templates, checklists, validation loops, plan-validate-execute, calibrating control.
+- **[references/description-optimization.md](references/description-optimization.md)** — trigger eval methodology with train/val split.
+- **[references/output-evaluation.md](references/output-evaluation.md)** — output-quality eval: with-skill vs without-skill, assertions, benchmark.
+- **[references/scripts-guide.md](references/scripts-guide.md)** — using scripts in skills: PEP 723, agentic script design, --help, exit codes.
+- **[scripts/validate.py](scripts/validate.py)** — run for validation. Through MCP, use `prepare_skill_files` to stage this script if it exceeds the inline file limit.
+- **[assets/SKILL.template.md](assets/SKILL.template.md)** — blank template for new skills.
+- **[references/validation-baseline.json](references/validation-baseline.json)** — catalog findings accepted as the initial additive-check baseline; consult when the catalog check reports a regression.
+
+- **[references/security-review.md](references/security-review.md)** — load during validation or third-party review.
+- **[references/quality-checklist.md](references/quality-checklist.md)** — apply after the validator passes.

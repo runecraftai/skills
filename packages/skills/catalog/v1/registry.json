@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "catalogVersion": "2.0.1",
-  "revision": "8b1b50d57f0b6ea994d984bd0b2c54735ee85b62",
-  "generatedAt": "2026-11-19T02:47:49.000Z",
+  "revision": "56d7fb26bff3c09593945736baa2e6b93ee9855a",
+  "generatedAt": "2026-11-19T11:43:29.000Z",
   "skills": [
     {
       "id": "api-and-interface-design",
@@ -15,7 +15,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -39,7 +39,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -63,7 +63,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -87,7 +87,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -111,7 +111,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -135,7 +135,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -159,7 +159,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -183,7 +183,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -212,7 +212,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -241,7 +241,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -265,7 +265,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -294,7 +294,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -318,7 +318,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -352,7 +352,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -376,7 +376,7 @@
         {
           "name": "Tech Leads Club - github.com/tech-leads-club",
           "url": "https://github.com/tech-leads-club/agent-skills",
-          "text": "tech-leads-club/agent-skills (CC-BY-4.0, Copyright Tech Leads Club) packages/skills-catalog/skills/(development)/tlc-discover @ v0.9.0; catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "tech-leads-club/agent-skills (CC-BY-4.0, Copyright Tech Leads Club) packages/skills-catalog/skills/(development)/tlc-discover @ v0.9.0; catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -405,7 +405,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -429,7 +429,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -453,7 +453,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -477,7 +477,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -506,7 +506,7 @@
         {
           "name": "runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -535,7 +535,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -559,7 +559,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -583,7 +583,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -607,7 +607,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -631,7 +631,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -647,7 +647,7 @@
     {
       "id": "skill-forge",
       "name": "skill-forge",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "Agent Skills",
       "description": "Designs, authors, validates, and optimizes new Agent Skills from scratch. Use when creating a new skill, packaging a workflow as a skill, improving a skill's triggering accuracy, or evaluating whether a skill improves output quality. Covers the full lifecycle: DISCOVER, DESIGN, AUTHOR, VALIDATE, OPTIMIZE, DELIVER. Produces skills that follow the open SKILL.md format (YAML frontmatter + Markdown body, progressive disclosure, validation loops). EN triggers: /forge, create a skill, write a skill, build a skill, new skill, author a skill, package this as a skill, validate a skill, improve skill triggering, optimize skill description, evaluate skill quality. PT triggers: /forge, criar uma skill, escrever uma skill, construir uma skill, nova skill, empacotar como skill, validar skill, melhorar disparo, otimizar descrição de skill. Do NOT use for: discovering which existing skill to apply (use a dispatch/meta skill), planning feature implementation, or designing software architecture.",
       "license": "CC-BY-4.0",
@@ -655,7 +655,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -701,19 +701,29 @@
           "sha256": "acd9052af624ca7d1522c06f6de0bdc52a75c5694c3891ec3f6493527872a99e"
         },
         {
+          "path": "assets/fixtures/security-bad.md",
+          "size": 442,
+          "sha256": "109c3a5be3fd7b948fb6c12f725341ba0b6caf0e637e772d509f068718bf3d17"
+        },
+        {
+          "path": "assets/fixtures/security-good.md",
+          "size": 126,
+          "sha256": "16be4ac921823ed6194ac515d6b04af87c91fce4f0a7ac67e1815f5ba1300289"
+        },
+        {
           "path": "assets/SKILL.template.md",
-          "size": 1633,
-          "sha256": "8ce29c3bbe13cf47d9f980fe793f98bd2a1e4d5fe4496299b242cd97cb1d48c1"
+          "size": 2039,
+          "sha256": "6d8c01129c987dacf819bc546ff5c82fa6139909a39e768277b209ccd5ea2e6d"
         },
         {
           "path": "assets/test_validate.py",
-          "size": 12882,
-          "sha256": "85211a4a48f5fdc054c98441b2a3311a82a7556df28e9b5ee77ee5fe702573b4"
+          "size": 20120,
+          "sha256": "5c3eff0b0fc260fc7c2cb635b0a16d646f510ad6719499ef78087bc68cffcaf4"
         },
         {
           "path": "references/authoring-patterns.md",
-          "size": 10913,
-          "sha256": "126814ce68fa75ae1b39aaf2b25f0401cb1a90816b905c38d8d74872e31fa1cb"
+          "size": 15741,
+          "sha256": "fb7119930df615776149bfdaab677a0a47b7ac24525c7d255113a2ec05b0b72d"
         },
         {
           "path": "references/description-optimization.md",
@@ -726,14 +736,24 @@
           "sha256": "7e34da461025cc794e43420cf2f7229f55ff4474e362e09fcf5671ee95b26242"
         },
         {
+          "path": "references/quality-checklist.md",
+          "size": 2665,
+          "sha256": "8fc94779da303bf190c1c713b66447c099cbe34acfd3d381046eb8b24e752f63"
+        },
+        {
           "path": "references/scripts-guide.md",
           "size": 9805,
           "sha256": "e592640efca3d51a560cb3bb8c1f88892fd36c85d1634d02fe4cc04163ec7774"
         },
         {
+          "path": "references/security-review.md",
+          "size": 8262,
+          "sha256": "e1c821050c470ce1a9b405bd85ba0599f06efb189c0580bbf2b7c009a27bbf4b"
+        },
+        {
           "path": "references/spec.md",
-          "size": 18632,
-          "sha256": "76909d3a6686058e503a0b48b51a9ddee45ff1403cdba0e31edb3eb672952610"
+          "size": 19246,
+          "sha256": "07353217ecd79ff726fcecf4531fe946c5c4568db88e190e7de65afc0948f3ec"
         },
         {
           "path": "references/validation-baseline.json",
@@ -742,16 +762,16 @@
         },
         {
           "path": "scripts/validate.py",
-          "size": 32609,
-          "sha256": "8f8be20ee78431e1ed9650200b9bfffdebc0f67f577276cf91290633951d37c0"
+          "size": 59347,
+          "sha256": "0925b16b91b7728fb530ed32d69f6745a8913b99f78055e6f05f86ad91f86bef"
         },
         {
           "path": "SKILL.md",
-          "size": 14883,
-          "sha256": "f8f0dee71c64f22f024d00f62ba87b2db6aab80196de3d75ebdcc601d2bd8a3f"
+          "size": 17880,
+          "sha256": "e6c89f0bf7aaf0b2b1b5a64687cc88d51f5fdf86436ed8bc31bed67581da0a63"
         }
       ],
-      "contentSha256": "02ba6f3f37faab2f9297b5a60627acd4da560c209980f28395e6df2f33cd801c"
+      "contentSha256": "ac1bf280e1c56ffcda9045eca7d85a562d11554da86a9d6815f80d9fe9058a6d"
     },
     {
       "id": "source-driven-development",
@@ -764,7 +784,7 @@
         {
           "name": "addyosmani/agent-skills",
           "url": "https://github.com/addyosmani/agent-skills",
-          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "addyosmani/agent-skills (MIT, Copyright 2025 Addy Osmani); catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -788,12 +808,12 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         },
         {
           "name": "tech-leads-club/agent-skills",
           "url": "https://github.com/tech-leads-club/agent-skills",
-          "text": "tech-leads-club/agent-skills (CC-BY-4.0, Copyright Tech Leads Club) packages/skills-catalog/skills/(development)/tlc-plan @ v0.2.0; catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "tech-leads-club/agent-skills (CC-BY-4.0, Copyright Tech Leads Club) packages/skills-catalog/skills/(development)/tlc-plan @ v0.2.0; catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -892,7 +912,7 @@
         {
           "name": "runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -916,7 +936,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -940,7 +960,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -964,7 +984,7 @@
         {
           "name": "Runecraft",
           "url": "https://github.com/runecraftai/skills",
-          "text": "Copyright Runecraft. Runecraft-authored; source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "Copyright Runecraft. Runecraft-authored; source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",
@@ -988,7 +1008,7 @@
         {
           "name": "Tech Leads Club - github.com/tech-leads-club",
           "url": "https://github.com/tech-leads-club/agent-skills",
-          "text": "tech-leads-club/agent-skills (CC-BY-4.0, Copyright Tech Leads Club) packages/skills-catalog/skills/(development)/tlc-implement @ v0.1.0; catalog source revision 8b1b50d57f0b6ea994d984bd0b2c54735ee85b62."
+          "text": "tech-leads-club/agent-skills (CC-BY-4.0, Copyright Tech Leads Club) packages/skills-catalog/skills/(development)/tlc-implement @ v0.1.0; catalog source revision 56d7fb26bff3c09593945736baa2e6b93ee9855a."
         }
       ],
       "entrypoint": "SKILL.md",

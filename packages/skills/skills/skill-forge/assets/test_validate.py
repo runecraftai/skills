@@ -200,7 +200,10 @@ class MechanismTests(unittest.TestCase):
         good = self.copy_good()
         (good / "assets").mkdir()
         (good / "assets/outside").symlink_to(self.root)
-        self.assertIn("script_execution:scripts/check.py", self.errors(self.check(good)))
+        result = self.check(good)
+        self.assertIn("sec_symlink_escape", self.errors(result))
+        self.assertFalse(any(c["name"] == "script_execution:scripts/check.py" and c["passed"]
+                             for c in result["checks"]))
 
     def test_catalog_missing_is_an_explicit_warning(self):
         result = validator.check_skill(str(FIXTURES / "good-skill"), self.root / "missing.json")
@@ -254,6 +257,140 @@ class MechanismTests(unittest.TestCase):
         doc.write_text(doc.read_text().replace("name: good-skill", "name: Invalid--Name").replace(
             "description: Use when checking a mechanism fixture.", "description: <invalid> Use when checking a mechanism fixture."))
         self.assertTrue({"name_kebab_case", "name_matches_folder", "description_no_xml"} <= self.errors(self.check(good)))
+
+
+class SecurityTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory(prefix="forge-security-")
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name) / "good-skill"
+        shutil.copytree(FIXTURES / "good-skill", self.root)
+        self.assets = self.root / "assets"
+        self.assets.mkdir()
+
+    def check(self, **kwargs):
+        return validator.check_skill(str(self.root), FIXTURES / "catalog.json", **kwargs)
+
+    def findings(self, **kwargs):
+        return [check for check in self.check(**kwargs)["checks"]
+                if check["name"].startswith("sec_") and not check["passed"]]
+
+    def test_good_security_fixture(self):
+        shutil.copyfile(FIXTURES / "security-good.md", self.assets / "guide.md")
+        self.assertEqual(self.findings(), [])
+
+    def test_bad_security_fixture_and_audit(self):
+        shutil.copyfile(FIXTURES / "security-bad.md", self.assets / "guide.md")
+        self.assertEqual([c["name"] for c in self.findings()], ["sec_network", "sec_network"])
+        result = self.check()
+        self.assertEqual(len(result["security"]["allowed"]), 6)
+        findings = self.findings(audit=True)
+        ids = {check["name"] for check in findings}
+        self.assertTrue({"sec_pipe_to_shell", "sec_exec_decoded", "sec_credential_read",
+                         "sec_destructive", "sec_html_comment"} <= ids)
+        self.assertEqual(sum(c["name"] == "sec_pipe_to_shell" for c in findings), 2)
+        self.assertEqual(sum(c["name"] == "sec_destructive" for c in findings), 2)
+        self.assertTrue(all(c["severity"] == "error" for c in findings))
+
+    def test_secret_is_reported_without_disclosing_value(self):
+        sample = "gh" + "p_" + "A" * 36
+        (self.assets / "sample.txt").write_text(sample)
+        result = self.check()
+        self.assertIn("sec_secret_literal", {c["name"] for c in result["checks"]})
+        self.assertNotIn(sample, json.dumps(result))
+
+    def test_bytecode_and_binary_media_and_invalid_text(self):
+        cache = self.assets / "__pycache__"
+        cache.mkdir()
+        (cache / "demo.pyc").write_bytes(b"fixture")
+        (cache / "source.txt").write_text(chr(0x2066))
+        (self.assets / "compiled").write_bytes(b"\x7fELF")
+        (self.assets / "bad.png").write_text("plain text")
+        (self.assets / "actual.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+        (self.assets / "bad.txt").write_bytes(b"\xff\0" + chr(0x200b).encode())
+        findings = self.findings()
+        self.assertEqual({(c["name"], c["severity"]) for c in findings}, {
+            ("sec_bytecode_cache", "warning"), ("sec_binary", "error"), ("sec_binary", "warning"),
+            ("sec_media_mismatch", "error"), ("sec_invisible_unicode", "error"),
+        })
+        self.assertEqual(sum(c["name"] == "sec_invisible_unicode" for c in findings), 2)
+
+    def test_warning_rules_and_host_suffix(self):
+        # Construct snippets from fragments so this executable test source is clean.
+        (self.assets / "commands.sh").write_text(
+            "printf '%s\\n' https://" + "localhost.evil.io\n"
+            + "eval" + "(text)\n"
+            + "pip" + " install sample-project\n"
+            + "systemctl" + " enable sample\n"
+        )
+        (self.assets / ".hidden").touch()
+        (self.assets / "node_modules").mkdir()
+        (self.assets / "node_modules" / "visible.txt").write_text(chr(0xe0001))
+        doc = self.root / "SKILL.md"
+        doc.write_text(doc.read_text().replace("requires: python3", "allowed-tools: Bash\nrequires: python3"))
+        findings = self.findings()
+        self.assertTrue({"sec_dynamic_exec", "sec_unpinned_install", "sec_persistence",
+                         "sec_hidden_file", "sec_vendored", "sec_allowed_tools",
+                         "sec_invisible_unicode", "sec_network"} <= {c["name"] for c in findings})
+        self.assertTrue(any("localhost.evil.io" in c["message"] for c in findings))
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "FIFO requires POSIX")
+    def test_fifo_in_references_is_never_opened(self):
+        os.mkfifo(self.root / "references" / "blocked.md")
+        self.assertEqual({c["name"] for c in self.findings()}, {"sec_special_file"})
+
+    @unittest.skipUnless(os.name == "posix", "POSIX symlink isolation")
+    def test_directory_symlink_is_hashed_and_escape_rejected(self):
+        link = self.assets / "link"
+        link.symlink_to("..", target_is_directory=True)
+        original = validator.content_hash(str(self.root))
+        self.assertEqual(self.findings(expected_pin=original), [])
+        link.unlink()
+        link.symlink_to("../..", target_is_directory=True)
+        self.assertNotEqual(original, validator.content_hash(str(self.root)))
+        self.assertEqual({c["name"] for c in self.findings(expected_pin=original)},
+                         {"sec_pin", "sec_symlink_escape"})
+
+    def test_long_line_and_many_comments_complete_within_cli_deadline(self):
+        late_control = chr(0x202e)
+        (self.assets / "large.md").write_text(
+            ("curl " * 90000) + late_control + "\n" + ("<!" + "-- hidden --" + ">\n") * 8000
+        )
+        result = subprocess.run(
+            [sys.executable, "-B", str(VALIDATOR), str(self.root), "--audit", "--format", "json"],
+            capture_output=True, text=True, timeout=8,
+        )
+        self.assertEqual(result.returncode, 1)
+        checks = json.loads(result.stdout)["checks"]
+        self.assertTrue(any(c["name"] == "sec_invisible_unicode" for c in checks))
+        self.assertTrue(any(c["name"] == "sec_html_comment" and "omitted" in c["message"] for c in checks))
+
+    def test_short_and_unterminated_markers_are_ignored(self):
+        (self.assets / "bad.md").write_text(
+            "skill-forge: " + "allow sec_invisible_unicode -- short\n" + chr(0x200c) + "\n"
+            "skill-forge: " + "allow-begin sec_invisible_unicode -- no closing marker follows\n"
+            + chr(0x2060) + "\n"
+        )
+        self.assertEqual([c["name"] for c in self.findings()].count("sec_allow_no_reason"), 2)
+        self.assertEqual([c["name"] for c in self.findings()].count("sec_invisible_unicode"), 2)
+
+    def test_audit_and_wrong_pin_never_execute_scripts(self):
+        for options in ({"audit": True}, {"expected_pin": "0" * 64}):
+            with mock.patch.object(validator, "_exercise_script") as exercise:
+                self.check(**options)
+                exercise.assert_not_called()
+
+    def test_pin_cli_round_trip(self):
+        def run(*options):
+            return subprocess.run([sys.executable, "-B", str(VALIDATOR), str(self.root), *options],
+                                  capture_output=True, text=True, timeout=10)
+
+        pin = run("--pin")
+        self.assertEqual(pin.returncode, 0)
+        self.assertRegex(pin.stdout.strip(), r"^[0-9a-f]{64}$")
+        self.assertEqual(run("--verify-pin", pin.stdout.strip()).returncode, 0)
+        (self.assets / "change.txt").write_text("change")
+        self.assertEqual(run("--verify-pin", pin.stdout.strip()).returncode, 1)
 
 
 if __name__ == "__main__":

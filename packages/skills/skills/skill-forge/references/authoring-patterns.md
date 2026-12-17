@@ -253,3 +253,62 @@ The key ingredient is step 3: a validation script that checks the plan against t
 ### Bundling reusable scripts
 
 When iterating on a skill, compare execution traces across test cases. If the agent independently reinvents the same logic each run (building charts, parsing a format, validating output), that's the signal to write a tested script once and bundle it. See [scripts-guide.md](scripts-guide.md).
+
+## Writing for an agent reader
+
+### Explain why, not louder
+
+A rule with its reason generalizes; a rule in capitals gets obeyed literally and misses the cases the author did not think of. Write "Quote the file path in full, because the path often contains spaces" instead of "ALWAYS quote paths". Reserve emphasis for the few hard guardrails where a miss is costly. Start from a draft, then reread it as a stranger and cut what is not pulling weight.
+
+### The description is a context pointer
+
+The description sits in the agent's context on every turn and decides whether the body is ever read. Treat each word as paid for on every turn:
+
+- **Front-load the leading word.** Put the main trigger first.
+- **One trigger per branch.** A branch is a distinct case the skill handles. "create a skill", "write a skill" and "author a skill" are one branch; keep the one people really type.
+- **Say what it is and when to reach for it**, and cut identity the body already carries.
+- A must-have body behind a weak pointer is a reliability bug. Sharpen the wording first; inline the content only if sharpening fails.
+
+### Choose who can invoke it
+
+Two choices, trading two costs:
+
+- **Agent-invoked** (a description the agent reads): the agent can fire it and other skills can reach it. Cost: the description is always in context.
+- **User-invoked** (the agent is not allowed to fire it; where supported, for example `disable-model-invocation: true`): zero context cost, but a human has to remember it exists. Cost: attention of the person.
+
+If a skill only ever runs because a person types its name, make it user-invoked. When user-invoked skills pile up, add one router skill that names them and says when to use each; it can only suggest, never fire them.
+
+### Every step ends on a checkable condition
+
+A step without a finish line invites premature completion: the agent ends it early because later steps are visible and pulling. Write the criterion so "done" and "not done" can be told apart ("every changed file has a test that names it", not "tests are adequate"). Make it exhaustive, not just checkable: "every modified model accounted for" forces the digging that "produce a change list" does not. If the bound stays fuzzy and you see the rush, split the steps so the later ones are not in view.
+
+### Prompt the positive
+
+Telling an agent what not to do keeps the forbidden thing in its context and makes it more likely. State the behavior you want ("write one-line comments"). Keep a prohibition for a hard guardrail you cannot phrase positively, and pair it with the target behavior. Note the difference with the `Do NOT use for` clause in a description: that routes between skills (a boundary), it does not steer behavior inside a skill.
+
+### Leading words
+
+A short concept the model already knows ("tracer bullet", "red-green", "blast radius") does the work of a sentence, and anchors the same behavior each time it recurs. Repeat the token, never the sentence. A coined term recruits nothing; pay for its definition or pick an existing one.
+
+### Prune
+
+- **One home per meaning.** The same rule in two places drifts and inflates in weight.
+- **The environment is the source of truth.** `--help`, `package.json` scripts and config files answer lookups better than a copy in the skill that goes stale. Cache only what the agent cannot find by looking: the convention nobody wrote down, the reason behind a choice, the gotcha.
+- **Check relevance on every line.** Lines that never bear on the task, or describe a world that changed, are sediment. Adding feels safe and removing feels risky; the result is layers nobody dares remove.
+- **Keep related things together.** A concept's definition, rules and caveats live under one heading.
+
+### Failure-mode sections
+
+Add three short sections to skills that run a workflow. They are where an agent most needs a human's foresight:
+
+- **Common rationalizations**: the excuses the agent will make for skipping a step, each with the reply.
+- **Red flags**: observable signs the run has gone off track.
+- **Verification**: the evidence required before claiming done (a command and its expected output).
+
+### Not everything should be a skill
+
+Before building, ask whether a skill is the right container. A one-off task, a single preference, or a rule that fits in one line of `AGENTS.md` should not become a skill; each skill costs context, attention and maintenance. Say so to the user and propose the smaller form. When a workflow does earn a skill, keep it one coherent unit: a procedure with its rules, validations and scripts, not an umbrella that owns several unrelated jobs.
+
+### Troubleshooting section
+
+List the two or three failures you actually saw, each as symptom, cause and fix. This is the cheapest content to write while testing and the first thing a stuck agent needs.

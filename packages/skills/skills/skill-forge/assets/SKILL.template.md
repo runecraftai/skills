@@ -4,13 +4,13 @@ description: >
   <What it does — one short sentence>. Use when <trigger conditions, including
   EN and PT trigger phrases if your audience is bilingual>. Do NOT use for
   <explicit exclusions to prevent misfiring>.
-license: CC-BY-4.0
+# license: CC-BY-4.0  # Optional
 requires: none
 artifact-owner: project
 # If scripts are bundled, map each path to bounded behavioral test arguments:
 # script-tests: '{"scripts/check.py": "--self-test"}'
 metadata:
-  author: <your-name-or-org>
+  # author: <your-name-or-org>  # Optional
   version: 0.1.0
 ---
 
@@ -23,7 +23,7 @@ metadata:
 [2-3 sentences. What this skill does, who it is for, and what kind of output
 the user can expect.]
 
-## When to use
+## When to Use
 
 - Trigger situation 1
 - Trigger situation 2
@@ -41,7 +41,7 @@ the user can expect.]
 
 [Specific, imperative instructions.]
 
-Expected output: [what success looks like]
+Done when [observable condition].
 
 ### Step 2: <Action>
 
@@ -51,17 +51,8 @@ Expected output: [what success looks like]
 
 [Specific, imperative instructions.]
 
-## Examples
-
-### Example 1: <Common scenario>
-
-User says: "..."
-
-Steps:
-1. ...
-2. ...
-
-Result: [specific output]
+**Example**
+User says “[request].” [Actions taken and observable result.]
 
 ## Gotchas
 
@@ -69,7 +60,27 @@ Result: [specific output]
 - Project convention the agent won't know
 - API/library quirk to watch for
 
-## References
+## Troubleshooting
+
+- [Symptom, cause, and fix.]
+
+## Security notes
+
+List each network destination, file write and tool permission the skill uses, with its purpose.
+
+## Common Rationalizations
+
+- [A tempting shortcut and why the step matters.]
+
+## Red Flags
+
+- [Observable evidence that the workflow has gone off track.]
+
+## Verification
+
+[Command to run and expected output, or the evidence required to claim completion.]
+
+## See Also
 
 Load these only when the relevant step is reached:
 
