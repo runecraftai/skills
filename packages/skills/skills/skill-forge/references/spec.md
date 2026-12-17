@@ -118,7 +118,7 @@ Both fields are optional-with-warning during migration: absence is unknown, not 
 
 Self-tests must be non-interactive, offline, bounded, and scratch-only. Do not install dependencies, use absolute/parent-relative output paths, modify external files, or launch detached processes. The runner rejects absolute/parent-relative arguments and symlink-containing skills. It copies the skill per script, sets cwd to the copy and HOME/temp variables to scratch, supplies a minimal environment, closes stdin, and captures combined output (up to 4096 bytes in the report). Default timeout: 10 seconds per script; `--script-timeout` accepts a finite number greater than 0 and at most 30. Nonzero exit, launch failure, or timeout is an error. POSIX process groups are killed on timeout, including descendants; a script that exits normally is reaped first, so its process group is never signalled (avoiding recycling of the freed group id). On non-POSIX systems only the direct process is killed; self-tests must not spawn children there.
 
-Runners: `.py` uses the current Python interpreter with bytecode disabled; `.sh` uses available Bash; `.js`/`.mjs` use Node; `.ts` uses Bun. Missing or unsupported runners produce an explicit unexercised warning, not a successful execution check. Bun probes disable automatic package installation. Python 3.8+ and its stdlib are sufficient for the validator and its own tests. The execution contract is for **trusted code**, not an OS sandbox: a malicious script can bypass cwd/environment isolation. Inspect untrusted skills before running this validator.
+Runners: `.py` uses the current Python interpreter with bytecode disabled; `.sh` uses available Bash; `.js`/`.mjs` use Node; `.ts` uses Bun. Missing or unsupported runners produce an explicit unexercised warning, not a successful execution check. Bun probes disable automatic package installation. Python 3.8+ and its stdlib are sufficient for the validator and its own tests. The execution contract is for **trusted code**, not an OS sandbox: a malicious script can bypass cwd/environment isolation. Use `--audit` for untrusted skills. Audit performs static checks and skips script probes.
 
 ## Body content
 
@@ -267,3 +267,7 @@ Do not fix these four by editing the validator or the baseline entry shape: corr
 | Point the body at the shared definition-of-done document or ship a skill-local copy | `using-agent-skills` | definition-of-done reference | `forward_link:SKILL.md:references/definition-of-done.md` |
 
 The validator keeps reporting these as errors for direct single-skill runs (`python3 scripts/validate.py <skill>`); only the repository-level checker treats them as accepted debt. A run that prints `Stale baseline` means the owning skill was fixed and its entry must be deleted.
+
+### Security and content pins
+
+Validation always runs the security scan before any script probes. See [security-review.md](security-review.md) for check IDs and allow markers. `--audit` ignores markers, promotes warnings to errors and does not run scripts. `--pin` prints the SHA-256 of the tree's paths, file contents and link targets. `--verify-pin SHA256` adds a failing check on mismatch. Pair it with `--audit` when reviewing an untrusted tree. JSON adds `security.files`, `security.allowed` (the check, file, line and reason for each acknowledgment), and `security.audit`.
